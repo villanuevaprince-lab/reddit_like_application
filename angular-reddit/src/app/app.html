@@ -1,0 +1,17 @@
+<form>
+  <h3>Add a Link</h3>
+
+  <div>
+    <label for="title">Title:</label>
+    <input id="title" name="title" #newtitle>
+  </div>
+
+  <div>
+    <label for="link">Link:</label>
+    <input id="link" name="link" #newlink>
+  </div>
+
+  <button (click)="addArticle(newtitle, newlink)">
+    Submit link
+  </button>
+</form>
