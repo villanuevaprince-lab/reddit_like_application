@@ -1,0 +1,16 @@
+<div class="article-card">
+  <div class="votes">
+    <div class="count">{{ article.votes }}</div>
+    <div class="vote-buttons">
+      <button type="button" class="vote" (click)="voteUp()">+</button>
+      <button type="button" class="vote" (click)="voteDown()">-</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <h4 class="title">{{ article.title }}</h4>
+    <a class="link" [href]="article.link" target="_blank" rel="noopener noreferrer">
+      {{ article.link }}
+    </a>
+  </div>
+</div>

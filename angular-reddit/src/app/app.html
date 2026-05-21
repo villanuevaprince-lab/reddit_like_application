@@ -1,17 +1,34 @@
-<form>
-  <h3>Add a Link</h3>
+<div class="page">
+  <header class="header">
+    <h1>Angular Reddit Like</h1>
+    <p class="subtitle">Inserisci link e vota gli articoli</p>
+  </header>
 
-  <div>
-    <label for="title">Title:</label>
-    <input id="title" name="title" #newtitle>
-  </div>
+  <form class="article-form">
+    <h3>Aggiungi un link</h3>
 
-  <div>
-    <label for="link">Link:</label>
-    <input id="link" name="link" #newlink>
-  </div>
+    <div class="field">
+      <label for="title">Titolo:</label>
+      <input id="title" name="title" #newtitle>
+    </div>
 
-  <button (click)="addArticle(newtitle, newlink)">
-    Submit link
-  </button>
-</form>
+    <div class="field">
+      <label for="link">Link:</label>
+      <input id="link" name="link" #newlink>
+    </div>
+
+    <button (click)="addArticle(newtitle, newlink)">
+      Submit link
+    </button>
+  </form>
+
+  <section class="list">
+    <h3>Articoli</h3>
+    <div class="article-list">
+      <app-article
+        *ngFor="let article of sortedArticles()"
+        [article]="article"
+      ></app-article>
+    </div>
+  </section>
+</div>
